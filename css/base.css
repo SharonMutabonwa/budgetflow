@@ -1,0 +1,175 @@
+body {
+
+    font-family:
+        Inter,
+        Arial,
+        sans-serif;
+
+    background: var(--background);
+    color: var(--text);
+
+    min-height: 100vh;
+}
+
+.login {
+
+    min-height: 100vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 2rem;
+}
+
+.login-card {
+
+    width: 100%;
+    max-width: 420px;
+
+    background: var(--card);
+
+    border-radius: var(--radius);
+
+    box-shadow: var(--shadow);
+
+    padding: 2rem;
+}
+
+.logo {
+
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.logo h1 {
+
+    color: var(--primary);
+}
+
+.login-header {
+
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.login-header h2 {
+
+    margin-bottom: .5rem;
+}
+
+.login-header p {
+
+    color: var(--muted);
+}
+
+.form-group {
+
+    display: flex;
+    flex-direction: column;
+
+    margin-bottom: 1.25rem;
+}
+
+.form-group label {
+
+    margin-bottom: .4rem;
+    font-weight: 600;
+}
+
+.form-group input {
+
+    padding: .85rem 1rem;
+
+    border: 1px solid var(--border);
+
+    border-radius: 8px;
+
+    transition: var(--transition);
+}
+
+.form-group input:focus {
+
+    outline: none;
+
+    border-color: var(--primary);
+
+    box-shadow:
+        0 0 0 3px rgba(37,99,235,.2);
+}
+
+.form-options {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    margin-bottom: 1.5rem;
+
+    font-size: .9rem;
+}
+
+.checkbox {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: .5rem;
+}
+
+.form-options a,
+.login-footer a {
+
+    color: var(--primary);
+    text-decoration: none;
+}
+
+.form-options a:hover,
+.login-footer a:hover {
+
+    text-decoration: underline;
+}
+
+.btn-primary {
+
+    width: 100%;
+
+    border: none;
+
+    background: var(--primary);
+
+    color: white;
+
+    padding: .9rem;
+
+    border-radius: 8px;
+
+    cursor: pointer;
+
+    transition: var(--transition);
+
+    font-weight: 600;
+}
+
+.btn-primary:hover {
+
+    background: var(--primary-hover);
+}
+
+.login-footer {
+
+    margin-top: 2rem;
+    text-align: center;
+}
+
+@media (max-width:480px){
+
+    .login-card{
+
+        padding:1.5rem;
+    }
+
+}
