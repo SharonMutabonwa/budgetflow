@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BudgetFlow Dashboard</title>
+
+    <link rel="stylesheet" href="css/reset.css">
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/base.css">
+</head>
+<body>
+
+<h1>Dashboard</h1>
+
+<p id="welcome"></p>
+
+<button id="logoutBtn">
+    Logout
+</button>
+
+<script src="js/storage.js"></script>
+<script src="js/auth.js"></script>
+
+<script>
+
+if (!Auth.isAuthenticated()) {
+    window.location.href = "index.html";
+}
+
+const user = Auth.getCurrentUser();
+
+document.getElementById("welcome").textContent =
+    `Welcome, ${user.name}!`;
+
+document
+    .getElementById("logoutBtn")
+    .addEventListener("click", () => {
+
+        Auth.logout();
+
+        window.location.href = "index.html";
+
+    });
+
+</script>
+
+</body>
+</html>

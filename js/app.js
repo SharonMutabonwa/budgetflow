@@ -1,46 +1,34 @@
-const form =
-document.getElementById("loginForm");
 
 
-form.addEventListener(
-"submit",
-(event)=>{
-
-
-event.preventDefault();
-
-
-const email =
-document.getElementById("email").value;
-
-
-const password =
-document.getElementById("password").value;
-
-
-
-const success =
-Auth.login(
-email,
-password
-);
-
-
-
-if(success){
-
-    window.location.href =
-    "dashboard.html";
-
+// If the user is already logged in,
+// don't show the login page again.
+if (Auth.isAuthenticated()) {
+    window.location.href = "dashboard.html";
 }
 
-else{
+const loginForm = document.getElementById("loginForm");
 
-    alert(
-    "Invalid email or password"
-    );
+loginForm.addEventListener("submit", function (event) {
 
-}
+    event.preventDefault();
 
+    const email = document
+        .getElementById("email")
+        .value
+        .trim()
+        .toLowerCase();
+
+    const password = document
+        .getElementById("password")
+        .value;
+
+    const result = Auth.login(email, password);
+
+    if (!result.success) {
+        alert(result.message);
+        return;
+    }
+
+    window.location.href = "dashboard.html";
 
 });
