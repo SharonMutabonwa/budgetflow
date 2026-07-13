@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BudgetFlow | Login</title>
+
+    <link rel="stylesheet" href="css/reset.css" />
+    <link rel="stylesheet" href="css/variables.css" />
+    <link rel="stylesheet" href="css/base.css" />
+</head>
+<body>
+
+    <main class="login">
+
+        <section class="login-card">
+
+            <div class="logo">
+                <h1>BudgetFlow</h1>
+            </div>
+
+            <header class="login-header">
+                <h2>Create Account</h2>
+                <p>Sign up to continue managing your finances.</p>
+            </header>
+
+           <form id="registerForm">
+
+                <div class="form-group">
+                    <label for="name">Email</label>
+
+                    <input
+                        id="name"
+                        name="name"
+                        type="text"
+                        placeholder="john deo"
+                        autocomplete="name"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email</label>
+
+                    <input
+                        id="email"
+                        name="email"
+                        type="email"
+                        placeholder="john@example.com"
+                        autocomplete="email"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+
+                    <input
+                        id="password"
+                        name="password"
+                        type="password"
+                        placeholder="Enter password"
+                        autocomplete="current-password"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+
+                    <input
+                        id="confirmPassword"
+                        name="confirmPassword"
+                        type="password"
+                        placeholder="Confirm password"
+                        autocomplete="current-password"
+                        required
+                    >
+                </div>
+
+                <button class="btn-primary" type="submit">
+                    Create Account
+                </button>
+
+            </form>
+
+            <footer class="register-footer">
+                <p>
+                    Already have an account?
+                    <a href="./index.html">Login</a>
+                </p>
+            </footer>
+
+        </section>
+
+    </main>
+
+</body>
+</html>
