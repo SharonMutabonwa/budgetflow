@@ -1,99 +1,99 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>BudgetFlow | Login</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BudgetFlow | Register</title>
 
-    <link rel="stylesheet" href="css/reset.css" />
-    <link rel="stylesheet" href="css/variables.css" />
-    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/reset.css">
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/base.css">
 </head>
 <body>
 
-    <main class="login">
+<main class="login">
 
-        <section class="login-card">
+    <section class="login-card">
 
-            <div class="logo">
-                <h1>BudgetFlow</h1>
+        <div class="logo">
+            <h1>BudgetFlow</h1>
+        </div>
+
+        <header class="login-header">
+            <h2>Create Account</h2>
+            <p>Start tracking your finances today.</p>
+        </header>
+
+        <form id="registerForm">
+
+            <div class="form-group">
+                <label for="name">Full Name</label>
+                <input
+                    id="name"
+                    type="text"
+                    placeholder="John Doe"
+                    required
+                >
+                <small class="error-message" id="nameError"></small>
             </div>
 
-            <header class="login-header">
-                <h2>Create Account</h2>
-                <p>Sign up to continue managing your finances.</p>
-            </header>
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input
+                    id="email"
+                    type="email"
+                    placeholder="john@example.com"
+                    required
+                >
+                <small class="error-message" id="emailError"></small>
+            </div>
 
-           <form id="registerForm">
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input
+                    id="password"
+                    type="password"
+                    placeholder="Minimum 6 characters"
+                    required
+                >
+                <small class="error-message" id="passwordError"></small>
+            </div>
 
-                <div class="form-group">
-                    <label for="name">Email</label>
+            <div class="form-group">
+                <label for="confirmPassword">Confirm Password</label>
+                <input
+                    id="confirmPassword"
+                    type="password"
+                    placeholder="Re-enter password"
+                    required
+                >
+                <small class="error-message" id="confirmPasswordError"></small>
+            </div>
 
-                    <input
-                        id="name"
-                        name="name"
-                        type="text"
-                        placeholder="john deo"
-                        autocomplete="name"
-                        required
-                    >
-                </div>
+            <button
+                class="btn-primary"
+                type="submit">
+                Create Account
+            </button>
 
-                <div class="form-group">
-                    <label for="email">Email</label>
+        </form>
 
-                    <input
-                        id="email"
-                        name="email"
-                        type="email"
-                        placeholder="john@example.com"
-                        autocomplete="email"
-                        required
-                    >
-                </div>
+        <footer class="login-footer">
+            <p>
+                Already have an account?
+                <a href="index.html">Login</a>
+            </p>
+        </footer>
 
-                <div class="form-group">
-                    <label for="password">Password</label>
+    </section>
 
-                    <input
-                        id="password"
-                        name="password"
-                        type="password"
-                        placeholder="Enter password"
-                        autocomplete="current-password"
-                        required
-                    >
-                </div>
+</main>
 
-                <div class="form-group">
-                    <label for="password">Password</label>
-
-                    <input
-                        id="confirmPassword"
-                        name="confirmPassword"
-                        type="password"
-                        placeholder="Confirm password"
-                        autocomplete="current-password"
-                        required
-                    >
-                </div>
-
-                <button class="btn-primary" type="submit">
-                    Create Account
-                </button>
-
-            </form>
-
-            <footer class="register-footer">
-                <p>
-                    Already have an account?
-                    <a href="./index.html">Login</a>
-                </p>
-            </footer>
-
-        </section>
-
-    </main>
+<script src="js/storage.js"></script>
+<script src="js/validation.js"></script>
+<script src="js/register.js"></script>
 
 </body>
 </html>
+

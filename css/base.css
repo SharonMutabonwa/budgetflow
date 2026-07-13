@@ -173,3 +173,20 @@ body {
     }
 
 }
+
+.error-message {
+    display: block;
+    min-height: 18px;
+    margin-top: 4px;
+    color: #dc2626;
+    font-size: 0.85rem;
+}
+
+.form-group input.error {
+    border-color: #dc2626;
+}
+
+.form-group input.error:focus {
+    box-shadow: 0 0 0 3px rgba(220, 38, 38, .2);
+}
+

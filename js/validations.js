@@ -1,12 +1,41 @@
-function validatePassword(password){
 
-    return password.length >= 6;
+const Validation = {
 
-}
+    isRequired(value) {
+        return value.trim() !== "";
+    },
 
+    isValidEmail(email) {
+        const emailRegex =
+            /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-function passwordsMatch(password, confirm){
+        return emailRegex.test(email);
+    },
 
-    return password === confirm;
+    isValidPassword(password) {
+        return password.length >= 6;
+    },
 
-}
+    passwordsMatch(password, confirmPassword) {
+        return password === confirmPassword;
+    },
+
+    showError(id, message) {
+        const element = document.getElementById(id);
+
+        if (element) {
+            element.textContent = message;
+        }
+    },
+
+    clearErrors() {
+
+        const errors = document.querySelectorAll(".error-message");
+
+        errors.forEach(error => {
+            error.textContent = "";
+        });
+
+    }
+
+};

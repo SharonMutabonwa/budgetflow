@@ -1,62 +1,48 @@
 const Auth = {
 
-
-    register(user) {
-
-        Storage.save(
-            "user",
-            user
-        );
-
-    },
-
-
     login(email, password) {
 
-        const user = Storage.get("user");
+        const user = Storage.findUserByEmail(email);
 
-
-        if(!user) {
-
-            return false;
-
+        if (!user) {
+            return {
+                success: false,
+                message: "Account not found."
+            };
         }
 
-
-        if(
-            user.email === email &&
-            user.password === password
-        ){
-
-            Storage.save(
-                "session",
-                {
-                    loggedIn:true,
-                    email:user.email
-                }
-            );
-
-
-            return true;
+        if (user.password !== password) {
+            return {
+                success: false,
+                message: "Incorrect password."
+            };
         }
 
+        Storage.saveSession({
+            userId: user.id,
+            email: user.email,
+            name: user.name,
+            loggedIn: true
+        });
 
-        return false;
-
+        return {
+            success: true,
+            user
+        };
     },
 
-
-    logout(){
-
-        Storage.remove("session");
-
+    logout() {
+        Storage.clearSession();
     },
 
+    isAuthenticated() {
+        const session = Storage.getSession();
 
-    isAuthenticated(){
+        return session && session.loggedIn;
+    },
 
-        return Storage.get("session");
-
+    getCurrentUser() {
+        return Storage.getSession();
     }
 
 };
