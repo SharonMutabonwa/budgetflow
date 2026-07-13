@@ -1,0 +1,218 @@
+/* ===========================
+   DASHBOARD
+=========================== */
+
+.stats-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(220px,1fr));
+    gap:1.5rem;
+}
+
+/* ===========================
+   CARD
+=========================== */
+
+.card{
+    background:#fff;
+    border-radius:16px;
+    padding:1.5rem;
+    box-shadow:0 10px 30px rgba(0,0,0,.06);
+}
+
+.stat-card{
+    position:relative;
+    overflow:hidden;
+    transition:.3s ease;
+}
+
+.stat-card:hover{
+    transform:translateY(-4px);
+    box-shadow:0 16px 35px rgba(0,0,0,.1);
+}
+
+.stat-card h3{
+    color:#6b7280;
+    font-size:.95rem;
+    margin-bottom:.75rem;
+    font-weight:600;
+}
+
+.stat-card p{
+    font-size:2rem;
+    font-weight:700;
+    color:#111827;
+}
+
+/* ===========================
+   ICONS
+=========================== */
+
+.card-icon{
+    width:58px;
+    height:58px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    border-radius:14px;
+
+    margin-bottom:1rem;
+
+    font-size:1.4rem;
+}
+
+.card-icon.income{
+    background:#dbeafe;
+    color:#2563eb;
+}
+
+.card-icon.success{
+    background:#dcfce7;
+    color:#16a34a;
+}
+
+.card-icon.danger{
+    background:#fee2e2;
+    color:#dc2626;
+}
+
+.card-icon.primary{
+    background:#ede9fe;
+    color:#7c3aed;
+}
+
+/* ===========================
+   SECTION HEADER
+=========================== */
+
+.section-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:1.5rem;
+}
+
+.section-header h2{
+    font-size:1.35rem;
+    font-weight:700;
+}
+
+/* ===========================
+   BUTTON
+=========================== */
+
+.btn-primary{
+    border:none;
+    background:#2563eb;
+    color:#fff;
+
+    padding:.8rem 1.25rem;
+
+    border-radius:10px;
+
+    cursor:pointer;
+
+    font-weight:600;
+
+    transition:.25s ease;
+}
+
+.btn-primary:hover{
+    background:#1d4ed8;
+}
+
+/* ===========================
+   TABLE
+=========================== */
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+thead{
+    background:#f8fafc;
+}
+
+thead th{
+    text-align:left;
+    padding:1rem;
+    color:#6b7280;
+    font-size:.9rem;
+    font-weight:600;
+}
+
+tbody td{
+    padding:1rem;
+    border-top:1px solid #e5e7eb;
+}
+
+tbody tr:hover{
+    background:#f9fafb;
+}
+
+/* ===========================
+   EMPTY STATE
+=========================== */
+
+.empty-state{
+    text-align:center;
+    color:#9ca3af;
+    padding:3rem;
+    font-style:italic;
+}
+
+/* ===========================
+   BADGES (Future Use)
+=========================== */
+
+.badge{
+    display:inline-block;
+    padding:.35rem .75rem;
+    border-radius:999px;
+    font-size:.8rem;
+    font-weight:600;
+}
+
+.badge-income{
+    background:#dcfce7;
+    color:#166534;
+}
+
+.badge-expense{
+    background:#fee2e2;
+    color:#991b1b;
+}
+
+/* ===========================
+   RESPONSIVE
+=========================== */
+
+@media(max-width:768px){
+
+    .section-header{
+        flex-direction:column;
+        align-items:flex-start;
+        gap:1rem;
+    }
+
+    table{
+        display:block;
+        overflow-x:auto;
+        white-space:nowrap;
+    }
+
+}
+
+@media(max-width:480px){
+
+    .stat-card p{
+        font-size:1.6rem;
+    }
+
+    .card{
+        padding:1.25rem;
+    }
+
+}
