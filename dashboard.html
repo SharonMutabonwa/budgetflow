@@ -1,8 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="BudgetFlow dashboard — view your balance, income, expenses and recent transactions at a glance.">
     <title>BudgetFlow | Dashboard</title>
 
     <link rel="stylesheet" href="css/reset.css">
@@ -10,17 +11,16 @@
     <link rel="stylesheet" href="css/base.css">
     <link rel="stylesheet" href="css/layout.css">
     <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/pages.css">
 
-    <!-- Google Font -->
+    <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
     <!-- Font Awesome -->
-    <link
-        rel="stylesheet"
-        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"
-    >
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
 </head>
 
 <body>
@@ -36,32 +36,32 @@
 
         <nav>
 
-            <a href="#" class="active">
+            <a href="dashboard.html" class="active">
                 <i class="fa-solid fa-house"></i>
                 Dashboard
             </a>
 
-            <a href="#">
+            <a href="transactions.html">
                 <i class="fa-solid fa-arrow-right-arrow-left"></i>
                 Transactions
             </a>
 
-            <a href="#">
+            <a href="budgets.html">
                 <i class="fa-solid fa-wallet"></i>
                 Budgets
             </a>
 
-            <a href="#">
+            <a href="goals.html">
                 <i class="fa-solid fa-bullseye"></i>
                 Goals
             </a>
 
-            <a href="#">
+            <a href="reports.html">
                 <i class="fa-solid fa-chart-line"></i>
                 Reports
             </a>
 
-            <a href="#">
+            <a href="settings.html">
                 <i class="fa-solid fa-gear"></i>
                 Settings
             </a>
@@ -77,22 +77,18 @@
         <header class="topbar">
 
             <div class="topbar-left">
-
                 <h1>Dashboard</h1>
-
-                <p id="welcomeText">
-                    Welcome back!
-                </p>
-
+                <p id="welcomeText">Welcome back!</p>
             </div>
 
             <div class="topbar-right">
 
-                <button class="icon-btn">
+                <button class="icon-btn" title="Notifications" aria-label="Notifications">
                     <i class="fa-regular fa-bell"></i>
                 </button>
 
                 <button id="logoutBtn" class="logout-btn">
+                    <i class="fa-solid fa-right-from-bracket"></i>
                     Logout
                 </button>
 
@@ -100,109 +96,72 @@
 
         </header>
 
-        <!-- Statistics -->
+        <!-- Stat Cards -->
         <section class="stats-grid">
 
             <div class="card stat-card">
-
                 <div class="card-icon income">
                     <i class="fa-solid fa-wallet"></i>
                 </div>
-
                 <h3>Current Balance</h3>
-
-                <p id="balance">
-                    $0.00
-                </p>
-
+                <p id="balance">$0.00</p>
             </div>
 
             <div class="card stat-card">
-
                 <div class="card-icon success">
                     <i class="fa-solid fa-arrow-trend-up"></i>
                 </div>
-
-                <h3>Income</h3>
-
-                <p id="income">
-                    $0.00
-                </p>
-
+                <h3>Total Income</h3>
+                <p id="income">$0.00</p>
             </div>
 
             <div class="card stat-card">
-
                 <div class="card-icon danger">
                     <i class="fa-solid fa-arrow-trend-down"></i>
                 </div>
-
-                <h3>Expenses</h3>
-
-                <p id="expenses">
-                    $0.00
-                </p>
-
+                <h3>Total Expenses</h3>
+                <p id="expenses">$0.00</p>
             </div>
 
             <div class="card stat-card">
-
                 <div class="card-icon primary">
                     <i class="fa-solid fa-piggy-bank"></i>
                 </div>
-
-                <h3>Savings</h3>
-
-                <p id="savings">
-                    $0.00
-                </p>
-
+                <h3>Net Savings</h3>
+                <p id="savings">$0.00</p>
             </div>
 
         </section>
 
-        <!-- Transactions -->
+        <!-- Recent Transactions -->
         <section class="card">
 
             <div class="section-header">
-
                 <h2>Recent Transactions</h2>
-
-                <button class="btn-primary">
-                    + Add Transaction
+                <button class="btn btn-primary">
+                    <i class="fa-solid fa-plus"></i>
+                    Add Transaction
                 </button>
-
             </div>
 
-            <table>
-
-                <thead>
-
-                <tr>
-
-                    <th>Date</th>
-                    <th>Description</th>
-                    <th>Category</th>
-                    <th>Type</th>
-                    <th>Amount</th>
-
-                </tr>
-
-                </thead>
-
-                <tbody id="transactionTable">
-
-                <tr>
-
-                    <td colspan="5" class="empty-state">
-                        No transactions yet.
-                    </td>
-
-                </tr>
-
-                </tbody>
-
-            </table>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Description</th>
+                            <th>Category</th>
+                            <th>Type</th>
+                            <th>Amount</th>
+                        </tr>
+                    </thead>
+                    <tbody id="transactionTable">
+                        <tr>
+                            <td colspan="5" class="empty-state">No transactions yet.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
 
         </section>
 
@@ -212,6 +171,8 @@
 
 <script src="js/storage.js"></script>
 <script src="js/auth.js"></script>
+<script src="js/utils.js"></script>
+<script src="js/theme.js"></script>
 <script src="js/dashboard.js"></script>
 
 </body>

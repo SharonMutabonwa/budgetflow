@@ -1,20 +1,68 @@
+/* =============================================
+   BudgetFlow — Design Tokens
+   ============================================= */
+
 :root {
 
-    --primary: #2563eb;
+    /* Brand */
+    --primary:       #2563eb;
     --primary-hover: #1d4ed8;
+    --primary-light: #dbeafe;
 
+    /* Semantic colours */
+    --success:       #16a34a;
+    --success-light: #dcfce7;
+    --danger:        #dc2626;
+    --danger-light:  #fee2e2;
+    --warning:       #d97706;
+    --warning-light: #fef3c7;
+    --purple:        #7c3aed;
+    --purple-light:  #ede9fe;
+
+    /* Surfaces */
     --background: #f5f7fb;
-    --card: #ffffff;
+    --card:       #ffffff;
+    --sidebar-bg: #111827;
 
-    --text: #111827;
-    --muted: #6b7280;
+    /* Text */
+    --text:       #111827;
+    --text-muted: #6b7280;
+    --text-light: #9ca3af;
 
-    --border: #d1d5db;
+    /* Borders */
+    --border:     #e5e7eb;
+    --border-dark:#d1d5db;
 
-    --radius: 12px;
-
-    --shadow:
-        0 10px 30px rgba(0,0,0,.08);
-
+    /* Misc */
+    --radius:     12px;
+    --shadow:     0 10px 30px rgba(0, 0, 0, .08);
+    --shadow-lg:  0 16px 40px rgba(0, 0, 0, .14);
     --transition: .25s ease;
+}
+
+/* =============================================
+   Dark Mode Overrides
+   Uses data-theme="dark" on <html>
+   ============================================= */
+
+[data-theme="dark"] {
+
+    --background: #0f172a;
+    --card:       #1e293b;
+    --sidebar-bg: #0f172a;
+
+    --text:       #f1f5f9;
+    --text-muted: #94a3b8;
+    --text-light: #64748b;
+
+    --border:     #334155;
+    --border-dark:#475569;
+
+    --shadow:     0 10px 30px rgba(0, 0, 0, .3);
+    --shadow-lg:  0 16px 40px rgba(0, 0, 0, .45);
+
+    --primary-light: rgba(37, 99, 235, .2);
+    --success-light: rgba(22, 163, 74,  .15);
+    --danger-light:  rgba(220, 38, 38, .15);
+    --purple-light:  rgba(124, 58, 237, .15);
 }

@@ -1,0 +1,628 @@
+/* =============================================
+   BudgetFlow — Page-Specific Styles
+   ============================================= */
+
+
+/* ─────────────────────────────────────────────
+   TRANSACTIONS PAGE
+   ───────────────────────────────────────────── */
+
+/* Amount — colour based on type */
+.amount-income  { color: var(--success); font-weight: 700; }
+.amount-expense { color: var(--danger);  font-weight: 700; }
+
+/* Row actions column */
+.td-actions {
+    text-align: right;
+    white-space: nowrap;
+}
+
+/* Results count */
+.results-count {
+    font-size: .88rem;
+    color: var(--text-muted);
+    font-style: italic;
+}
+
+/* Scrollable table wrapper on small screens */
+.table-wrapper {
+    overflow-x: auto;
+}
+
+/* Sort indicator in table headers */
+th[data-sort] {
+    cursor: pointer;
+    user-select: none;
+}
+
+th[data-sort]:hover {
+    color: var(--primary);
+}
+
+th[data-sort]::after {
+    content: " ↕";
+    opacity: .4;
+    font-size: .8rem;
+}
+
+th[data-sort].asc::after  { content: " ↑"; opacity: 1; }
+th[data-sort].desc::after { content: " ↓"; opacity: 1; }
+
+
+/* ─────────────────────────────────────────────
+   SETTINGS PAGE
+   ───────────────────────────────────────────── */
+
+.settings-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+/* Settings card */
+.settings-card {
+    background: var(--card);
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+}
+
+.settings-card-header {
+    padding: 1.25rem 1.75rem;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+}
+
+.settings-card-header i {
+    width: 38px;
+    height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    font-size: 1rem;
+}
+
+.settings-card-header .icon-primary {
+    background: var(--primary-light);
+    color: var(--primary);
+}
+
+.settings-card-header .icon-purple {
+    background: var(--purple-light);
+    color: var(--purple);
+}
+
+.settings-card-header .icon-danger {
+    background: var(--danger-light);
+    color: var(--danger);
+}
+
+.settings-card-header h2 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--text);
+}
+
+.settings-card-body {
+    padding: 1.5rem 1.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+/* Profile avatar */
+.avatar-row {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    margin-bottom: .5rem;
+}
+
+.avatar {
+    width: 68px;
+    height: 68px;
+    border-radius: 50%;
+    background: var(--primary);
+    color: #fff;
+    font-size: 1.6rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    letter-spacing: .02em;
+}
+
+.avatar-info p {
+    color: var(--text-muted);
+    font-size: .9rem;
+    margin-top: .25rem;
+}
+
+/* Save button row */
+.settings-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: .75rem;
+    padding-top: .5rem;
+}
+
+/* Setting row (label + control inline) */
+.setting-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: .5rem 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.setting-row:last-child {
+    border-bottom: none;
+}
+
+.setting-row-info strong {
+    display: block;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: .15rem;
+}
+
+.setting-row-info span {
+    font-size: .88rem;
+    color: var(--text-muted);
+}
+
+/* Danger zone card */
+.danger-zone {
+    border: 1px solid var(--danger-light);
+}
+
+.danger-zone .settings-card-header {
+    border-bottom-color: var(--danger-light);
+}
+
+.danger-description {
+    color: var(--text-muted);
+    font-size: .9rem;
+    line-height: 1.6;
+}
+
+
+/* ─────────────────────────────────────────────
+   DARK MODE — page adjustments
+   ───────────────────────────────────────────── */
+
+[data-theme="dark"] .settings-card {
+    border: 1px solid var(--border);
+}
+
+[data-theme="dark"] thead {
+    background: #1a2744;
+}
+
+[data-theme="dark"] tbody tr:hover {
+    background: rgba(255, 255, 255, .03);
+}
+
+[data-theme="dark"] .topbar,
+[data-theme="dark"] .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+}
+
+[data-theme="dark"] .icon-btn {
+    background: rgba(37, 99, 235, .15);
+}
+
+
+/* ─────────────────────────────────────────────
+   RESPONSIVE
+   ───────────────────────────────────────────── */
+
+@media (max-width: 600px) {
+
+    .modal-body .form-row {
+        grid-template-columns: 1fr;
+    }
+
+    .filter-bar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .filter-bar .search-wrap {
+        min-width: 0;
+    }
+
+    .settings-card-body {
+        padding: 1.25rem;
+    }
+
+    .avatar-row {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+
+
+/* ─────────────────────────────────────────────
+   PROGRESS BARS
+   ───────────────────────────────────────────── */
+
+.progress-bar-wrap {
+    width: 100%;
+    height: 8px;
+    background: var(--border);
+    border-radius: 999px;
+    overflow: hidden;
+    margin: .75rem 0;
+}
+
+.progress-bar {
+    height: 100%;
+    border-radius: 999px;
+    transition: width .6s cubic-bezier(.4, 0, .2, 1);
+    min-width: 0;
+}
+
+.progress-success { background: var(--success); }
+.progress-warning { background: var(--warning); }
+.progress-danger  { background: var(--danger);  }
+
+
+/* ─────────────────────────────────────────────
+   BUDGETS PAGE
+   ───────────────────────────────────────────── */
+
+.budget-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.25rem;
+}
+
+.budget-card {
+    display: flex;
+    flex-direction: column;
+    gap: .25rem;
+    transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.budget-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-lg);
+}
+
+.budget-card-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: .5rem;
+}
+
+.budget-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    flex-shrink: 0;
+}
+
+.budget-actions {
+    display: flex;
+    gap: .25rem;
+}
+
+.budget-category {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: .25rem;
+}
+
+.budget-amounts {
+    font-size: .95rem;
+    color: var(--text-muted);
+    display: flex;
+    gap: .35rem;
+    align-items: baseline;
+}
+
+.budget-amounts .spent {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--text);
+}
+
+.budget-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: .82rem;
+    margin-top: .25rem;
+}
+
+.remaining-ok   { color: var(--success); font-weight: 600; }
+.remaining-over { color: var(--danger);  font-weight: 600; }
+.percent-label  { color: var(--text-muted); font-weight: 600; }
+
+.month-nav {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+}
+
+.month-nav input[type="month"] {
+    padding: .6rem .9rem;
+    border: 1px solid var(--border-dark);
+    border-radius: 10px;
+    background: var(--card);
+    color: var(--text);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.month-nav input[type="month"]:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, .2);
+}
+
+#monthLabel {
+    font-size: .9rem;
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+/* ─────────────────────────────────────────────
+   GOALS PAGE
+   ───────────────────────────────────────────── */
+
+.goals-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.25rem;
+}
+
+.goals-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.25rem;
+}
+
+.goal-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: .35rem;
+    transition: transform var(--transition), box-shadow var(--transition);
+    overflow: hidden;
+}
+
+.goal-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-lg);
+}
+
+.goal-card.goal-complete {
+    border: 2px solid var(--success-light);
+}
+
+.goal-card-header {
+    display: flex;
+    align-items: center;
+    gap: .85rem;
+    margin-bottom: .25rem;
+}
+
+.goal-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+    flex-shrink: 0;
+}
+
+.goal-title-wrap {
+    flex: 1;
+    min-width: 0;
+}
+
+.goal-title-wrap h3 {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.goal-badge-complete {
+    display: inline-flex;
+    align-items: center;
+    gap: .3rem;
+    background: var(--success-light);
+    color: var(--success);
+    font-size: .75rem;
+    font-weight: 700;
+    padding: .2rem .6rem;
+    border-radius: 999px;
+    margin-top: .2rem;
+}
+
+.goal-amounts {
+    font-size: .9rem;
+    color: var(--text-muted);
+    display: flex;
+    gap: .35rem;
+    align-items: baseline;
+}
+
+.goal-amounts .saved {
+    font-size: 1.35rem;
+    font-weight: 700;
+}
+
+.goal-amounts .target {
+    font-weight: 600;
+}
+
+.goal-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: .5rem;
+}
+
+.goal-meta {
+    display: flex;
+    flex-direction: column;
+    gap: .2rem;
+    font-size: .82rem;
+}
+
+.goal-remaining     { color: var(--text-muted); }
+.goal-remaining-ok  { color: var(--success); font-weight: 600; }
+
+.goal-deadline      { font-weight: 600; }
+.deadline-ok        { color: var(--text-muted); }
+.deadline-soon      { color: var(--warning); }
+.deadline-today     { color: var(--danger); }
+.deadline-over      { color: var(--danger); }
+
+.goal-percent {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    font-size: .8rem;
+    font-weight: 700;
+    color: var(--text-muted);
+}
+
+/* Contribute modal specifics */
+.contrib-goal-name {
+    font-weight: 700;
+    color: var(--primary);
+}
+
+/* ─────────────────────────────────────────────
+   REPORTS PAGE
+   ───────────────────────────────────────────── */
+
+.report-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.25rem;
+}
+
+.charts-grid {
+    display: grid;
+    grid-template-columns: 3fr 2fr;
+    gap: 1.5rem;
+}
+
+.chart-card {
+    background: var(--card);
+    border-radius: 16px;
+    padding: 1.5rem;
+    box-shadow: var(--shadow);
+}
+
+.chart-card h2 {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: .25rem;
+}
+
+.chart-subtitle {
+    font-size: .82rem;
+    color: var(--text-muted);
+    margin-bottom: 1.25rem;
+}
+
+.chart-wrap {
+    position: relative;
+    width: 100%;
+    height: 300px;
+}
+
+.chart-wrap canvas {
+    display: block;
+    width: 100% !important;
+    height: 100% !important;
+}
+
+/* ─────────────────────────────────────────────
+   EMPTY STATE (shared, reusable)
+   ───────────────────────────────────────────── */
+
+.empty-budgets {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 4rem 2rem;
+    color: var(--text-muted);
+}
+
+.empty-budgets i {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    display: block;
+    opacity: .4;
+}
+
+.empty-budgets h3 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: .5rem;
+}
+
+.empty-budgets p {
+    font-size: .9rem;
+}
+
+/* ─────────────────────────────────────────────
+   RESPONSIVE — new pages
+   ───────────────────────────────────────────── */
+
+@media (max-width: 900px) {
+
+    .report-stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .charts-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+
+    .goals-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .report-stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .budget-grid,
+    .goals-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .chart-wrap {
+        height: 240px;
+    }
+}
+

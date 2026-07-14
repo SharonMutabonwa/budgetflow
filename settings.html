@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Manage your BudgetFlow profile, appearance preferences, and account settings.">
+    <title>BudgetFlow | Settings</title>
+
+    <link rel="stylesheet" href="css/reset.css">
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/pages.css">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <div class="logo">
+            <h2>BudgetFlow</h2>
+        </div>
+
+        <nav>
+
+            <a href="dashboard.html">
+                <i class="fa-solid fa-house"></i>
+                Dashboard
+            </a>
+
+            <a href="transactions.html">
+                <i class="fa-solid fa-arrow-right-arrow-left"></i>
+                Transactions
+            </a>
+
+            <a href="budgets.html">
+                <i class="fa-solid fa-wallet"></i>
+                Budgets
+            </a>
+
+            <a href="goals.html">
+                <i class="fa-solid fa-bullseye"></i>
+                Goals
+            </a>
+
+            <a href="reports.html">
+                <i class="fa-solid fa-chart-line"></i>
+                Reports
+            </a>
+
+            <a href="settings.html" class="active">
+                <i class="fa-solid fa-gear"></i>
+                Settings
+            </a>
+
+        </nav>
+
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- Top Bar -->
+        <header class="topbar">
+
+            <div class="topbar-left">
+                <h1>Settings</h1>
+                <p>Manage your profile and preferences.</p>
+            </div>
+
+            <div class="topbar-right">
+
+                <button id="logoutBtn" class="logout-btn">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    Logout
+                </button>
+
+            </div>
+
+        </header>
+
+        <!-- Settings Grid -->
+        <div class="settings-grid">
+
+            <!-- ── Profile Card ──────────────────────── -->
+            <div class="settings-card">
+
+                <div class="settings-card-header">
+                    <i class="icon-primary fa-solid fa-user"></i>
+                    <h2>Profile</h2>
+                </div>
+
+                <div class="settings-card-body">
+
+                    <!-- Avatar + name/email summary -->
+                    <div class="avatar-row">
+                        <div class="avatar" id="userAvatar">J</div>
+                        <div class="avatar-info">
+                            <strong id="avatarName">John Doe</strong>
+                            <p id="avatarEmail">john@example.com</p>
+                        </div>
+                    </div>
+
+                    <!-- Editable Name -->
+                    <div class="form-group">
+                        <label for="settingsName">Display Name</label>
+                        <input
+                            id="settingsName"
+                            type="text"
+                            placeholder="Your full name"
+                            autocomplete="name"
+                        >
+                        <small class="error-message" id="settingsNameError"></small>
+                    </div>
+
+                    <!-- Email (read-only) -->
+                    <div class="form-group">
+                        <label for="settingsEmail">Email Address</label>
+                        <input
+                            id="settingsEmail"
+                            type="email"
+                            readonly
+                            style="background: var(--background); cursor: not-allowed; color: var(--text-muted);"
+                        >
+                    </div>
+
+                    <div class="settings-actions">
+                        <button id="saveProfileBtn" class="btn btn-primary">
+                            <i class="fa-solid fa-floppy-disk"></i>
+                            Save Changes
+                        </button>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- ── Appearance Card ───────────────────── -->
+            <div class="settings-card">
+
+                <div class="settings-card-header">
+                    <i class="icon-purple fa-solid fa-palette"></i>
+                    <h2>Appearance</h2>
+                </div>
+
+                <div class="settings-card-body">
+
+                    <div class="setting-row">
+
+                        <div class="setting-row-info">
+                            <strong>Dark Mode</strong>
+                            <span>Switch between light and dark theme.</span>
+                        </div>
+
+                        <label class="toggle-label" aria-label="Toggle dark mode">
+                            <div class="toggle-switch">
+                                <input
+                                    type="checkbox"
+                                    id="darkModeToggle"
+                                    role="switch"
+                                    aria-checked="false"
+                                >
+                                <span class="toggle-track"></span>
+                            </div>
+                        </label>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- ── Danger Zone ───────────────────────── -->
+            <div class="settings-card danger-zone">
+
+                <div class="settings-card-header">
+                    <i class="icon-danger fa-solid fa-triangle-exclamation"></i>
+                    <h2>Danger Zone</h2>
+                </div>
+
+                <div class="settings-card-body">
+
+                    <p class="danger-description">
+                        The actions below are <strong>permanent and cannot be undone.</strong>
+                        Please proceed with caution.
+                    </p>
+
+                    <div class="setting-row">
+
+                        <div class="setting-row-info">
+                            <strong>Clear All Transactions</strong>
+                            <span>Permanently delete every transaction in your account.</span>
+                        </div>
+
+                        <button id="clearTxBtn" class="btn btn-danger">
+                            <i class="fa-solid fa-trash"></i>
+                            Clear Data
+                        </button>
+
+                    </div>
+
+                    <div class="setting-row">
+
+                        <div class="setting-row-info">
+                            <strong>Delete Account</strong>
+                            <span>Remove your account and all associated data forever.</span>
+                        </div>
+
+                        <button id="deleteAccountBtn" class="btn btn-danger">
+                            <i class="fa-solid fa-user-xmark"></i>
+                            Delete Account
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+</div>
+
+<script src="js/storage.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/utils.js"></script>
+<script src="js/theme.js"></script>
+<script src="js/validations.js"></script>
+<script>
+
+    // ── Route Guard ───────────────────────────────
+
+    if (!Auth.isAuthenticated()) {
+        window.location.href = "index.html";
+    }
+
+    const currentUser = Auth.getCurrentUser();
+
+    // ── Logout ────────────────────────────────────
+
+    document
+        .getElementById("logoutBtn")
+        .addEventListener("click", () => {
+            if (confirm("Are you sure you want to logout?")) {
+                Auth.logout();
+                window.location.href = "index.html";
+            }
+        });
+
+    // ── Populate Profile Fields ───────────────────
+
+    function populateProfile() {
+
+        const user = Storage.findUserById(currentUser.userId);
+        const name = user ? user.name : currentUser.name;
+
+        document.getElementById("settingsName").value  = name;
+        document.getElementById("settingsEmail").value = currentUser.email;
+
+        document.getElementById("avatarName").textContent  = name;
+        document.getElementById("avatarEmail").textContent = currentUser.email;
+
+        // Avatar initials
+        const initials = name
+            .split(" ")
+            .map(w => w[0])
+            .join("")
+            .toUpperCase()
+            .slice(0, 2);
+
+        document.getElementById("userAvatar").textContent = initials;
+    }
+
+    populateProfile();
+
+    // ── Save Profile ──────────────────────────────
+
+    document
+        .getElementById("saveProfileBtn")
+        .addEventListener("click", () => {
+
+            // Clear previous errors
+            document.getElementById("settingsNameError").textContent = "";
+
+            const name = document.getElementById("settingsName").value.trim();
+
+            if (!Validation.isRequired(name)) {
+                Validation.showError("settingsNameError", "Name cannot be empty.");
+                document.getElementById("settingsName").classList.add("error");
+                return;
+            }
+
+            document.getElementById("settingsName").classList.remove("error");
+
+            // Update user record in storage
+            const user = Storage.findUserById(currentUser.userId);
+
+            if (user) {
+                user.name = name;
+                Storage.updateUser(user);
+            }
+
+            // Update session name
+            const session = Storage.getSession();
+            session.name  = name;
+            Storage.saveSession(session);
+
+            // Refresh displayed name
+            populateProfile();
+
+            Utils.showToast("Profile updated!", "success");
+        });
+
+    // ── Dark Mode Toggle ──────────────────────────
+
+    const darkToggle = document.getElementById("darkModeToggle");
+
+    // Sync checkbox with current theme on load
+    darkToggle.checked = Theme.isDark();
+    darkToggle.setAttribute("aria-checked", darkToggle.checked);
+
+    darkToggle.addEventListener("change", () => {
+        Theme.toggle();
+        darkToggle.setAttribute("aria-checked", darkToggle.checked);
+    });
+
+    // ── Clear All Transactions ────────────────────
+
+    document
+        .getElementById("clearTxBtn")
+        .addEventListener("click", () => {
+
+            const count = Storage.getTransactions(currentUser.userId).length;
+
+            if (count === 0) {
+                Utils.showToast("You have no transactions to clear.", "info");
+                return;
+            }
+
+            if (confirm(`This will permanently delete all ${count} transaction${count !== 1 ? "s" : ""}. Are you sure?`)) {
+
+                Storage.clearUserTransactions(currentUser.userId);
+
+                Utils.showToast("All transactions cleared.", "error");
+            }
+        });
+
+    // ── Delete Account ────────────────────────────
+
+    document
+        .getElementById("deleteAccountBtn")
+        .addEventListener("click", () => {
+
+            const confirmed = confirm(
+                "Are you absolutely sure?\n\n" +
+                "This will permanently delete your account and ALL your data. " +
+                "This action CANNOT be undone."
+            );
+
+            if (!confirmed) return;
+
+            // Remove user's transactions
+            Storage.clearUserTransactions(currentUser.userId);
+
+            // Remove user record
+            const users = Storage.getUsers().filter(
+                u => u.id !== currentUser.userId
+            );
+            Storage.saveUsers(users);
+
+            // Log out
+            Auth.logout();
+
+            window.location.href = "index.html";
+        });
+
+</script>
+
+</body>
+</html>

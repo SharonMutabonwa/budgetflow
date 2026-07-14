@@ -9,6 +9,12 @@ if (!Auth.isAuthenticated()) {
 const currentUser = Auth.getCurrentUser();
 
 // =====================================
+// Apply saved theme
+// =====================================
+
+Theme.init();
+
+// =====================================
 // Welcome Message
 // =====================================
 
@@ -28,39 +34,36 @@ document
             Auth.logout();
 
             window.location.href = "index.html";
-
         }
 
     });
 
 // =====================================
-// Load Transactions
+// Load Transactions (current user only)
 // =====================================
 
 const transactionTable =
     document.getElementById("transactionTable");
 
-const transactions =
-    Storage.get("budgetflow_transactions") || [];
-
-// Only load the current user's transactions
 const userTransactions =
-    transactions.filter(transaction =>
-        transaction.userId === currentUser.userId
-    );
+    Storage.getTransactions(currentUser.userId)
+           .sort((a, b) => new Date(b.date) - new Date(a.date))
+           .slice(0, 10);   // show only 10 most recent on dashboard
 
 // =====================================
 // Calculate Statistics
 // =====================================
 
-let income = 0;
+const allUserTx = Storage.getTransactions(currentUser.userId);
+
+let income   = 0;
 let expenses = 0;
 
-userTransactions.forEach(transaction => {
+allUserTx.forEach(tx => {
 
-    const amount = Number(transaction.amount);
+    const amount = Number(tx.amount);
 
-    if (transaction.type === "income") {
+    if (tx.type === "income") {
         income += amount;
     } else {
         expenses += amount;
@@ -69,26 +72,26 @@ userTransactions.forEach(transaction => {
 });
 
 const balance = income - expenses;
-const savings = balance;
+const savings = balance > 0 ? balance : 0;
 
 // =====================================
-// Update Cards
+// Update Stat Cards
 // =====================================
 
 document.getElementById("balance").textContent =
-    `$${balance.toFixed(2)}`;
+    Utils.formatCurrency(balance);
 
 document.getElementById("income").textContent =
-    `$${income.toFixed(2)}`;
+    Utils.formatCurrency(income);
 
 document.getElementById("expenses").textContent =
-    `$${expenses.toFixed(2)}`;
+    Utils.formatCurrency(expenses);
 
 document.getElementById("savings").textContent =
-    `$${savings.toFixed(2)}`;
+    Utils.formatCurrency(savings);
 
 // =====================================
-// Populate Table
+// Populate Recent Transactions Table
 // =====================================
 
 function renderTransactions() {
@@ -98,7 +101,7 @@ function renderTransactions() {
         transactionTable.innerHTML = `
             <tr>
                 <td colspan="5" class="empty-state">
-                    No transactions yet.
+                    No transactions yet. Add your first one!
                 </td>
             </tr>
         `;
@@ -108,42 +111,47 @@ function renderTransactions() {
 
     transactionTable.innerHTML = "";
 
-    userTransactions
-        .sort((a, b) => new Date(b.date) - new Date(a.date))
-        .forEach(transaction => {
+    userTransactions.forEach(tx => {
 
-            const row = document.createElement("tr");
+        const row = document.createElement("tr");
 
-            row.innerHTML = `
-                <td>${transaction.date}</td>
-                <td>${transaction.description}</td>
-                <td>${transaction.category}</td>
-                <td>
-                    <span class="badge badge-${transaction.type}">
-                        ${transaction.type}
-                    </span>
-                </td>
-                <td>$${Number(transaction.amount).toFixed(2)}</td>
-            `;
+        const amountClass = tx.type === "income"
+            ? "amount-income"
+            : "amount-expense";
 
-            transactionTable.appendChild(row);
+        const sign = tx.type === "income" ? "+" : "-";
 
-        });
+        row.innerHTML = `
+            <td>${Utils.formatDate(tx.date)}</td>
+            <td>${tx.description}</td>
+            <td>
+                <span class="badge badge-${tx.category}">
+                    ${Utils.capitalize(tx.category)}
+                </span>
+            </td>
+            <td>
+                <span class="badge badge-${tx.type}">
+                    ${Utils.capitalize(tx.type)}
+                </span>
+            </td>
+            <td class="${amountClass}">
+                ${sign}${Utils.formatCurrency(Number(tx.amount))}
+            </td>
+        `;
 
+        transactionTable.appendChild(row);
+
+    });
 }
 
 renderTransactions();
 
 // =====================================
-// Add Transaction Button (Placeholder)
+// "Add Transaction" → go to transactions page
 // =====================================
 
 document
     .querySelector(".btn-primary")
     .addEventListener("click", () => {
-
-        alert(
-            "Transaction feature coming next!"
-        );
-
+        window.location.href = "transactions.html";
     });

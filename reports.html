@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Visual reports of your income, expenses and spending habits in BudgetFlow.">
+    <title>BudgetFlow | Reports</title>
+
+    <link rel="stylesheet" href="css/reset.css">
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/pages.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+</head>
+
+<body>
+<div class="app">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="logo"><h2>BudgetFlow</h2></div>
+        <nav>
+            <a href="dashboard.html"><i class="fa-solid fa-house"></i> Dashboard</a>
+            <a href="transactions.html"><i class="fa-solid fa-arrow-right-arrow-left"></i> Transactions</a>
+            <a href="budgets.html"><i class="fa-solid fa-wallet"></i> Budgets</a>
+            <a href="goals.html"><i class="fa-solid fa-bullseye"></i> Goals</a>
+            <a href="reports.html" class="active"><i class="fa-solid fa-chart-line"></i> Reports</a>
+            <a href="settings.html"><i class="fa-solid fa-gear"></i> Settings</a>
+        </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- Top Bar -->
+        <header class="topbar">
+            <div class="topbar-left">
+                <h1>Reports</h1>
+                <p id="repMonth">This month</p>
+            </div>
+            <div class="topbar-right">
+                <button id="logoutBtn" class="logout-btn">
+                    <i class="fa-solid fa-right-from-bracket"></i> Logout
+                </button>
+            </div>
+        </header>
+
+        <!-- This-Month Summary -->
+        <section class="report-stats">
+
+            <div class="card stat-card">
+                <div class="card-icon success">
+                    <i class="fa-solid fa-arrow-trend-up"></i>
+                </div>
+                <h3>Income</h3>
+                <p id="repIncome">$0.00</p>
+            </div>
+
+            <div class="card stat-card">
+                <div class="card-icon danger">
+                    <i class="fa-solid fa-arrow-trend-down"></i>
+                </div>
+                <h3>Expenses</h3>
+                <p id="repExpenses">$0.00</p>
+            </div>
+
+            <div class="card stat-card">
+                <div class="card-icon income">
+                    <i class="fa-solid fa-wallet"></i>
+                </div>
+                <h3>Net Balance</h3>
+                <p id="repSavings">$0.00</p>
+            </div>
+
+            <div class="card stat-card">
+                <div class="card-icon primary">
+                    <i class="fa-solid fa-percent"></i>
+                </div>
+                <h3>Savings Rate</h3>
+                <p id="repRate">0%</p>
+            </div>
+
+        </section>
+
+        <!-- Charts -->
+        <div class="charts-grid">
+
+            <!-- Bar Chart — Monthly Overview -->
+            <div class="chart-card">
+                <h2>Monthly Overview</h2>
+                <p class="chart-subtitle">Income vs Expenses — last 6 months</p>
+                <div class="chart-wrap">
+                    <canvas id="barChart" aria-label="Monthly income vs expenses bar chart" role="img"></canvas>
+                </div>
+            </div>
+
+            <!-- Donut Chart — Spending by Category -->
+            <div class="chart-card">
+                <h2>Spending by Category</h2>
+                <p class="chart-subtitle" id="donutSubtitle">This month's expenses</p>
+                <div class="chart-wrap">
+                    <canvas id="donutChart" aria-label="Spending by category donut chart" role="img"></canvas>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Top Expense Categories Table -->
+        <section class="card">
+            <div class="section-header">
+                <h2>Top Expense Categories</h2>
+                <span id="topCatMonth" class="results-count"></span>
+            </div>
+            <div class="table-wrapper">
+                <table id="catTable">
+                    <thead>
+                        <tr>
+                            <th>Category</th>
+                            <th>Transactions</th>
+                            <th>Total Spent</th>
+                            <th>% of Expenses</th>
+                        </tr>
+                    </thead>
+                    <tbody id="catBody">
+                        <tr><td colspan="4" class="empty-state">No expense data this month.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+</div>
+
+<script src="js/storage.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/utils.js"></script>
+<script src="js/theme.js"></script>
+<script src="js/reports.js"></script>
+</body>
+</html>

@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Manage all your income and expense transactions in BudgetFlow.">
+    <title>BudgetFlow | Transactions</title>
+
+    <link rel="stylesheet" href="css/reset.css">
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/pages.css">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <div class="logo">
+            <h2>BudgetFlow</h2>
+        </div>
+
+        <nav>
+
+            <a href="dashboard.html">
+                <i class="fa-solid fa-house"></i>
+                Dashboard
+            </a>
+
+            <a href="transactions.html" class="active">
+                <i class="fa-solid fa-arrow-right-arrow-left"></i>
+                Transactions
+            </a>
+
+            <a href="budgets.html">
+                <i class="fa-solid fa-wallet"></i>
+                Budgets
+            </a>
+
+            <a href="goals.html">
+                <i class="fa-solid fa-bullseye"></i>
+                Goals
+            </a>
+
+            <a href="reports.html">
+                <i class="fa-solid fa-chart-line"></i>
+                Reports
+            </a>
+
+            <a href="settings.html">
+                <i class="fa-solid fa-gear"></i>
+                Settings
+            </a>
+
+        </nav>
+
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- Top Bar -->
+        <header class="topbar">
+
+            <div class="topbar-left">
+                <h1>Transactions</h1>
+                <p id="resultsCount" class="results-count">Loading…</p>
+            </div>
+
+            <div class="topbar-right">
+
+                <button id="openModalBtn" class="btn btn-primary">
+                    <i class="fa-solid fa-plus"></i>
+                    Add Transaction
+                </button>
+
+                <button id="logoutBtn" class="logout-btn">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    Logout
+                </button>
+
+            </div>
+
+        </header>
+
+        <!-- Filter Bar -->
+        <section class="card">
+
+            <div class="filter-bar">
+
+                <!-- Search -->
+                <div class="search-wrap">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input
+                        id="searchInput"
+                        type="search"
+                        placeholder="Search description…"
+                        aria-label="Search transactions"
+                    >
+                </div>
+
+                <!-- Type filter -->
+                <select id="typeFilter" aria-label="Filter by type">
+                    <option value="">All Types</option>
+                    <option value="income">Income</option>
+                    <option value="expense">Expense</option>
+                </select>
+
+                <!-- Category filter -->
+                <select id="categoryFilter" aria-label="Filter by category">
+                    <option value="">All Categories</option>
+                    <option value="salary">Salary</option>
+                    <option value="food">Food</option>
+                    <option value="transport">Transport</option>
+                    <option value="housing">Housing</option>
+                    <option value="health">Health</option>
+                    <option value="shopping">Shopping</option>
+                    <option value="entertainment">Entertainment</option>
+                    <option value="other">Other</option>
+                </select>
+
+                <!-- Date from -->
+                <input
+                    id="dateFrom"
+                    type="date"
+                    aria-label="From date"
+                    title="From date"
+                >
+
+                <!-- Date to -->
+                <input
+                    id="dateTo"
+                    type="date"
+                    aria-label="To date"
+                    title="To date"
+                >
+
+                <!-- Clear filters -->
+                <button id="clearFiltersBtn" class="btn btn-secondary">
+                    <i class="fa-solid fa-xmark"></i>
+                    Clear
+                </button>
+
+            </div>
+
+        </section>
+
+        <!-- Transactions Table -->
+        <section class="card">
+
+            <div class="table-wrapper">
+                <table id="txTable">
+                    <thead>
+                        <tr>
+                            <th data-sort="date"        class="desc">Date</th>
+                            <th>Description</th>
+                            <th>Category</th>
+                            <th data-sort="type">Type</th>
+                            <th data-sort="amount">Amount</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody id="txBody">
+                        <tr>
+                            <td colspan="6" class="empty-state">No transactions yet.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<!-- ─── Add Transaction Modal ───────────────────── -->
+
+<div id="txModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+
+    <div class="modal">
+
+        <div class="modal-header">
+            <h2 id="modalTitle">Add Transaction</h2>
+            <button id="closeModalBtn" class="modal-close" aria-label="Close modal">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <form id="txForm" novalidate>
+
+            <div class="modal-body">
+
+                <!-- Description -->
+                <div class="form-group">
+                    <label for="txDescription">Description</label>
+                    <input
+                        id="txDescription"
+                        type="text"
+                        placeholder="e.g. Grocery shopping"
+                        required
+                    >
+                    <small class="error-message" id="txDescriptionError"></small>
+                </div>
+
+                <!-- Amount + Type side by side -->
+                <div class="form-row">
+
+                    <div class="form-group">
+                        <label for="txAmount">Amount ($)</label>
+                        <input
+                            id="txAmount"
+                            type="number"
+                            placeholder="0.00"
+                            min="0.01"
+                            step="0.01"
+                            required
+                        >
+                        <small class="error-message" id="txAmountError"></small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="txType">Type</label>
+                        <select id="txType" required>
+                            <option value="">Select…</option>
+                            <option value="income">Income</option>
+                            <option value="expense">Expense</option>
+                        </select>
+                        <small class="error-message" id="txTypeError"></small>
+                    </div>
+
+                </div>
+
+                <!-- Category + Date side by side -->
+                <div class="form-row">
+
+                    <div class="form-group">
+                        <label for="txCategory">Category</label>
+                        <select id="txCategory" required>
+                            <option value="">Select…</option>
+                            <option value="salary">Salary</option>
+                            <option value="food">Food</option>
+                            <option value="transport">Transport</option>
+                            <option value="housing">Housing</option>
+                            <option value="health">Health</option>
+                            <option value="shopping">Shopping</option>
+                            <option value="entertainment">Entertainment</option>
+                            <option value="other">Other</option>
+                        </select>
+                        <small class="error-message" id="txCategoryError"></small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="txDate">Date</label>
+                        <input
+                            id="txDate"
+                            type="date"
+                            required
+                        >
+                        <small class="error-message" id="txDateError"></small>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="modal-footer">
+                <button type="button" id="cancelBtn" class="btn btn-secondary">Cancel</button>
+                <button type="submit" class="btn btn-primary">
+                    <i class="fa-solid fa-check"></i>
+                    Save Transaction
+                </button>
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+<script src="js/storage.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/utils.js"></script>
+<script src="js/theme.js"></script>
+<script src="js/validations.js"></script>
+<script src="js/transactions.js"></script>
+
+</body>
+</html>
