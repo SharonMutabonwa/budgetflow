@@ -1,0 +1,237 @@
+/* ===========================
+   APP LAYOUT
+=========================== */
+
+.app{
+    display:flex;
+    min-height:100vh;
+    background:#f5f7fb;
+}
+
+/* ===========================
+   SIDEBAR
+=========================== */
+
+.sidebar{
+    width:260px;
+    background:#111827;
+    color:#fff;
+
+    display:flex;
+    flex-direction:column;
+
+    padding:2rem 1.5rem;
+
+    position:sticky;
+    top:0;
+    height:100vh;
+}
+
+.sidebar .logo{
+    margin-bottom:3rem;
+}
+
+.sidebar .logo h2{
+    color:#fff;
+    font-size:1.6rem;
+    font-weight:700;
+}
+
+.sidebar nav{
+    display:flex;
+    flex-direction:column;
+    gap:.6rem;
+}
+
+.sidebar nav a{
+    display:flex;
+    align-items:center;
+    gap:.9rem;
+
+    text-decoration:none;
+    color:#cbd5e1;
+
+    padding:.9rem 1rem;
+
+    border-radius:10px;
+
+    transition:.25s;
+}
+
+.sidebar nav a i{
+    width:20px;
+    text-align:center;
+}
+
+.sidebar nav a:hover{
+    background:#1f2937;
+    color:#fff;
+}
+
+.sidebar nav a.active{
+    background:#2563eb;
+    color:#fff;
+}
+
+/* ===========================
+   MAIN CONTENT
+=========================== */
+
+.main-content{
+    flex:1;
+
+    display:flex;
+    flex-direction:column;
+
+    padding:2rem;
+
+    gap:2rem;
+}
+
+/* ===========================
+   TOP BAR
+=========================== */
+
+.topbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    background:#fff;
+
+    padding:1.5rem 2rem;
+
+    border-radius:12px;
+
+    box-shadow:
+        0 5px 15px rgba(0,0,0,.05);
+}
+
+.topbar-left h1{
+    font-size:2rem;
+    margin-bottom:.35rem;
+}
+
+.topbar-left p{
+    color:#6b7280;
+}
+
+.topbar-right{
+    display:flex;
+    align-items:center;
+    gap:1rem;
+}
+
+/* ===========================
+   ICON BUTTON
+=========================== */
+
+.icon-btn{
+
+    width:44px;
+    height:44px;
+
+    border:none;
+    border-radius:50%;
+
+    cursor:pointer;
+
+    background:#eef2ff;
+
+    color:#2563eb;
+
+    transition:.25s;
+}
+
+.icon-btn:hover{
+
+    background:#dbeafe;
+}
+
+/* ===========================
+   LOGOUT BUTTON
+=========================== */
+
+.logout-btn{
+
+    border:none;
+
+    background:#ef4444;
+
+    color:#fff;
+
+    padding:.75rem 1.3rem;
+
+    border-radius:8px;
+
+    cursor:pointer;
+
+    font-weight:600;
+
+    transition:.25s;
+}
+
+.logout-btn:hover{
+
+    background:#dc2626;
+}
+
+/* ===========================
+   RESPONSIVE
+=========================== */
+
+@media(max-width:992px){
+
+    .sidebar{
+        width:220px;
+    }
+
+}
+
+@media(max-width:768px){
+
+    .app{
+        flex-direction:column;
+    }
+
+    .sidebar{
+
+        width:100%;
+        height:auto;
+
+        position:relative;
+    }
+
+    .sidebar nav{
+
+        flex-direction:row;
+        flex-wrap:wrap;
+    }
+
+    .main-content{
+
+        padding:1rem;
+    }
+
+    .topbar{
+
+        flex-direction:column;
+        align-items:flex-start;
+        gap:1rem;
+    }
+
+}
+
+@media(max-width:480px){
+
+    .sidebar nav{
+
+        flex-direction:column;
+    }
+
+    .topbar-left h1{
+
+        font-size:1.6rem;
+    }
+
+}

@@ -1,15 +1,34 @@
-const form = document.getElementById("loginForm");
 
-form.addEventListener("submit", (event) => {
+
+// If the user is already logged in,
+// don't show the login page again.
+if (Auth.isAuthenticated()) {
+    window.location.href = "dashboard.html";
+}
+
+const loginForm = document.getElementById("loginForm");
+
+loginForm.addEventListener("submit", function (event) {
+
     event.preventDefault();
 
-    const email = document.getElementById("email").value.trim();
-    const password = document.getElementById("password").value;
+    const email = document
+        .getElementById("email")
+        .value
+        .trim()
+        .toLowerCase();
 
-    console.log("Login clicked");
+    const password = document
+        .getElementById("password")
+        .value;
 
-    console.log({
-        email,
-        password
-    });
+    const result = Auth.login(email, password);
+
+    if (!result.success) {
+        alert(result.message);
+        return;
+    }
+
+    window.location.href = "dashboard.html";
+
 });

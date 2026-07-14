@@ -1,0 +1,386 @@
+/* =============================================
+   BudgetFlow — Reusable Components
+   ============================================= */
+
+
+/* ── Modal Overlay ───────────────────────────── */
+
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+
+    background: rgba(0, 0, 0, .45);
+    backdrop-filter: blur(4px);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 1rem;
+    z-index: 1000;
+
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity var(--transition), visibility var(--transition);
+}
+
+.modal-overlay.open {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* ── Modal Card ──────────────────────────────── */
+
+.modal {
+    background: var(--card);
+    border-radius: 18px;
+    box-shadow: var(--shadow-lg);
+
+    width: 100%;
+    max-width: 480px;
+    max-height: 90vh;
+
+    overflow-y: auto;
+
+    transform: translateY(24px) scale(.97);
+    transition: transform var(--transition);
+}
+
+.modal-overlay.open .modal {
+    transform: translateY(0) scale(1);
+}
+
+.modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 1.5rem 1.75rem 0;
+    margin-bottom: 1.25rem;
+}
+
+.modal-header h2 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--text);
+}
+
+.modal-close {
+    width: 36px;
+    height: 36px;
+
+    border: none;
+    border-radius: 50%;
+
+    background: var(--background);
+    color: var(--text-muted);
+
+    cursor: pointer;
+    font-size: 1.1rem;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    transition: var(--transition);
+}
+
+.modal-close:hover {
+    background: var(--danger-light);
+    color: var(--danger);
+}
+
+.modal-body {
+    padding: 0 1.75rem 1.75rem;
+}
+
+/* ── Modal Form Groups ───────────────────────── */
+
+.modal-body .form-group {
+    margin-bottom: 1.1rem;
+}
+
+.modal-body .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+
+.modal-body select {
+    width: 100%;
+    padding: .85rem 1rem;
+    border: 1px solid var(--border-dark);
+    border-radius: 8px;
+    background: var(--card);
+    color: var(--text);
+    font: inherit;
+    cursor: pointer;
+    transition: var(--transition);
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='%236b7280'%3E%3Cpath fill-rule='evenodd' d='M5.23 7.21a.75.75 0 011.06.02L10 11.17l3.71-3.94a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right .75rem center;
+    background-size: 1.1rem;
+    padding-right: 2.5rem;
+}
+
+.modal-body select:focus,
+.modal-body input:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, .2);
+}
+
+.modal-body input[type="number"],
+.modal-body input[type="date"],
+.modal-body input[type="text"] {
+    width: 100%;
+    padding: .85rem 1rem;
+    border: 1px solid var(--border-dark);
+    border-radius: 8px;
+    background: var(--card);
+    color: var(--text);
+    font: inherit;
+    transition: var(--transition);
+}
+
+.modal-footer {
+    display: flex;
+    gap: .75rem;
+    justify-content: flex-end;
+
+    padding: 1rem 1.75rem 1.5rem;
+    border-top: 1px solid var(--border);
+}
+
+/* ── Buttons ─────────────────────────────────── */
+
+.btn {
+    border: none;
+    padding: .75rem 1.5rem;
+    border-radius: 10px;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.btn-secondary {
+    background: var(--background);
+    color: var(--text-muted);
+}
+
+.btn-secondary:hover {
+    background: var(--border);
+    color: var(--text);
+}
+
+.btn-danger {
+    background: var(--danger);
+    color: #fff;
+}
+
+.btn-danger:hover {
+    background: #b91c1c;
+}
+
+.btn-primary {
+    background: var(--primary);
+    color: #fff;
+}
+
+.btn-primary:hover {
+    background: var(--primary-hover);
+}
+
+/* ── Filter Bar ──────────────────────────────── */
+
+.filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .75rem;
+    align-items: center;
+}
+
+.filter-bar .search-wrap {
+    position: relative;
+    flex: 1;
+    min-width: 200px;
+}
+
+.filter-bar .search-wrap i {
+    position: absolute;
+    left: .9rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-muted);
+    pointer-events: none;
+}
+
+.filter-bar input[type="search"],
+.filter-bar input[type="date"],
+.filter-bar select {
+    padding: .7rem 1rem .7rem 2.4rem;
+    border: 1px solid var(--border-dark);
+    border-radius: 10px;
+    background: var(--card);
+    color: var(--text);
+    font: inherit;
+    transition: var(--transition);
+}
+
+.filter-bar input[type="date"],
+.filter-bar select {
+    padding-left: 1rem;
+}
+
+.filter-bar input:focus,
+.filter-bar select:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, .2);
+}
+
+.filter-bar select {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='%236b7280'%3E%3Cpath fill-rule='evenodd' d='M5.23 7.21a.75.75 0 011.06.02L10 11.17l3.71-3.94a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right .65rem center;
+    background-size: 1rem;
+    padding-right: 2rem;
+    cursor: pointer;
+}
+
+/* ── Toast Notifications ─────────────────────── */
+
+.toast {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    z-index: 9999;
+
+    padding: .9rem 1.4rem;
+    border-radius: 12px;
+
+    color: #fff;
+    font-weight: 600;
+    font-size: .95rem;
+
+    box-shadow: 0 8px 24px rgba(0, 0, 0, .18);
+
+    transform: translateY(20px);
+    opacity: 0;
+    transition: transform .3s ease, opacity .3s ease;
+    pointer-events: none;
+}
+
+.toast.toast-show {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+.toast.toast-success { background: var(--success); }
+.toast.toast-error   { background: var(--danger);  }
+.toast.toast-info    { background: var(--primary);  }
+
+/* ── Toggle Switch ───────────────────────────── */
+
+.toggle-label {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    cursor: pointer;
+    user-select: none;
+}
+
+.toggle-label span {
+    font-weight: 500;
+    color: var(--text);
+}
+
+.toggle-switch {
+    position: relative;
+    width: 48px;
+    height: 26px;
+    flex-shrink: 0;
+}
+
+.toggle-switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+    position: absolute;
+}
+
+.toggle-track {
+    position: absolute;
+    inset: 0;
+    background: var(--border-dark);
+    border-radius: 999px;
+    transition: background var(--transition);
+    cursor: pointer;
+}
+
+.toggle-track::before {
+    content: "";
+    position: absolute;
+    left: 3px;
+    top: 3px;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #fff;
+    transition: transform var(--transition);
+    box-shadow: 0 1px 4px rgba(0,0,0,.2);
+}
+
+.toggle-switch input:checked + .toggle-track {
+    background: var(--primary);
+}
+
+.toggle-switch input:checked + .toggle-track::before {
+    transform: translateX(22px);
+}
+
+/* ── Badges ──────────────────────────────────── */
+
+.badge {
+    display: inline-block;
+    padding: .3rem .75rem;
+    border-radius: 999px;
+    font-size: .8rem;
+    font-weight: 600;
+    letter-spacing: .02em;
+    text-transform: capitalize;
+}
+
+.badge-income  { background: var(--success-light); color: var(--success); }
+.badge-expense { background: var(--danger-light);  color: var(--danger);  }
+
+/* Category badges */
+.badge-food        { background: #fef3c7; color: #92400e; }
+.badge-transport   { background: #e0f2fe; color: #0369a1; }
+.badge-housing     { background: #f3e8ff; color: #7c3aed; }
+.badge-health      { background: #dcfce7; color: #166534; }
+.badge-shopping    { background: #fce7f3; color: #9d174d; }
+.badge-entertainment { background: #fff7ed; color: #c2410c; }
+.badge-salary      { background: #d1fae5; color: #065f46; }
+.badge-other       { background: var(--border); color: var(--text-muted); }
+
+/* ── Delete Row Button ───────────────────────── */
+
+.delete-btn {
+    border: none;
+    background: none;
+    color: var(--text-muted);
+    cursor: pointer;
+    padding: .3rem .5rem;
+    border-radius: 6px;
+    font-size: .95rem;
+    transition: var(--transition);
+}
+
+.delete-btn:hover {
+    background: var(--danger-light);
+    color: var(--danger);
+}

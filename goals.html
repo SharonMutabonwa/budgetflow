@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Track your savings goals and milestones in BudgetFlow.">
+    <title>BudgetFlow | Goals</title>
+
+    <link rel="stylesheet" href="css/reset.css">
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/pages.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+</head>
+
+<body>
+<div class="app">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="logo"><h2>BudgetFlow</h2></div>
+        <nav>
+            <a href="dashboard.html"><i class="fa-solid fa-house"></i> Dashboard</a>
+            <a href="transactions.html"><i class="fa-solid fa-arrow-right-arrow-left"></i> Transactions</a>
+            <a href="budgets.html"><i class="fa-solid fa-wallet"></i> Budgets</a>
+            <a href="goals.html" class="active"><i class="fa-solid fa-bullseye"></i> Goals</a>
+            <a href="reports.html"><i class="fa-solid fa-chart-line"></i> Reports</a>
+            <a href="settings.html"><i class="fa-solid fa-gear"></i> Settings</a>
+        </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- Top Bar -->
+        <header class="topbar">
+            <div class="topbar-left">
+                <h1>Goals</h1>
+                <p>Track your savings milestones.</p>
+            </div>
+            <div class="topbar-right">
+                <button id="openModalBtn" class="btn btn-primary">
+                    <i class="fa-solid fa-plus"></i> New Goal
+                </button>
+                <button id="logoutBtn" class="logout-btn">
+                    <i class="fa-solid fa-right-from-bracket"></i> Logout
+                </button>
+            </div>
+        </header>
+
+        <!-- Summary Stats -->
+        <section class="goals-stats">
+
+            <div class="card stat-card">
+                <div class="card-icon income">
+                    <i class="fa-solid fa-bullseye"></i>
+                </div>
+                <h3>Total Goals</h3>
+                <p id="totalGoals">0</p>
+            </div>
+
+            <div class="card stat-card">
+                <div class="card-icon success">
+                    <i class="fa-solid fa-trophy"></i>
+                </div>
+                <h3>Completed</h3>
+                <p id="completedGoals">0</p>
+            </div>
+
+            <div class="card stat-card">
+                <div class="card-icon primary">
+                    <i class="fa-solid fa-piggy-bank"></i>
+                </div>
+                <h3>Total Saved</h3>
+                <p id="totalSaved">$0.00</p>
+            </div>
+
+        </section>
+
+        <!-- Goals Grid -->
+        <section class="goals-grid" id="goalsGrid">
+            <div class="empty-budgets">
+                <i class="fa-solid fa-bullseye"></i>
+                <h3>No savings goals yet</h3>
+                <p>Click "New Goal" to start tracking your progress.</p>
+            </div>
+        </section>
+
+    </main>
+</div>
+
+<!-- ─── Add Goal Modal ───────────────────────── -->
+<div id="addGoalModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="addGoalTitle">
+    <div class="modal">
+
+        <div class="modal-header">
+            <h2 id="addGoalTitle">New Goal</h2>
+            <button id="closeGoalModal" class="modal-close" aria-label="Close">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <form id="goalForm" novalidate>
+            <div class="modal-body">
+
+                <!-- Goal Name -->
+                <div class="form-group">
+                    <label for="goalName">Goal Name</label>
+                    <input id="goalName" type="text" placeholder="e.g. Emergency Fund" required>
+                    <small class="error-message" id="goalNameError"></small>
+                </div>
+
+                <!-- Target + Initial Saved -->
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="goalTarget">Target Amount ($)</label>
+                        <input id="goalTarget" type="number" placeholder="5000.00" min="1" step="0.01" required>
+                        <small class="error-message" id="goalTargetError"></small>
+                    </div>
+                    <div class="form-group">
+                        <label for="goalSaved">Already Saved ($)</label>
+                        <input id="goalSaved" type="number" placeholder="0.00" min="0" step="0.01">
+                    </div>
+                </div>
+
+                <!-- Deadline + Color -->
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="goalDeadline">Deadline <span style="color:var(--text-muted);font-weight:400">(optional)</span></label>
+                        <input id="goalDeadline" type="date">
+                    </div>
+                    <div class="form-group">
+                        <label for="goalColor">Colour</label>
+                        <input id="goalColor" type="color" value="#2563eb"
+                               style="width:100%;height:44px;padding:.25rem .5rem;border:1px solid var(--border-dark);border-radius:8px;cursor:pointer;background:var(--card)">
+                    </div>
+                </div>
+
+                <!-- Icon -->
+                <div class="form-group">
+                    <label for="goalIcon">Icon</label>
+                    <select id="goalIcon">
+                        <option value="fa-bullseye">🎯 Goal</option>
+                        <option value="fa-car">🚗 Car</option>
+                        <option value="fa-house">🏠 House</option>
+                        <option value="fa-plane">✈️ Travel</option>
+                        <option value="fa-graduation-cap">🎓 Education</option>
+                        <option value="fa-umbrella-beach">🏖️ Vacation</option>
+                        <option value="fa-ring">💍 Wedding</option>
+                        <option value="fa-baby">👶 Baby</option>
+                        <option value="fa-laptop">💻 Tech</option>
+                        <option value="fa-piggy-bank">🐷 Savings</option>
+                        <option value="fa-heart">❤️ Health</option>
+                    </select>
+                </div>
+
+            </div>
+            <div class="modal-footer">
+                <button type="button" id="cancelGoalBtn" class="btn btn-secondary">Cancel</button>
+                <button type="submit" class="btn btn-primary">
+                    <i class="fa-solid fa-check"></i> Create Goal
+                </button>
+            </div>
+        </form>
+
+    </div>
+</div>
+
+<!-- ─── Contribute Modal ─────────────────────── -->
+<div id="contribModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="contribTitle">
+    <div class="modal" style="max-width:380px">
+
+        <div class="modal-header">
+            <h2 id="contribTitle">Add Contribution</h2>
+            <button id="closeContribBtn" class="modal-close" aria-label="Close">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <form id="contribForm" novalidate>
+            <div class="modal-body">
+                <p style="margin-bottom:1rem;color:var(--text-muted);font-size:.9rem">
+                    Contributing to: <span class="contrib-goal-name" id="contribGoalName"></span>
+                </p>
+                <div class="form-group">
+                    <label for="contribAmount">Amount ($)</label>
+                    <input id="contribAmount" type="number" placeholder="100.00" min="0.01" step="0.01" required>
+                    <small class="error-message" id="contribAmountError"></small>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" id="cancelContribBtn" class="btn btn-secondary">Cancel</button>
+                <button type="submit" class="btn btn-primary">
+                    <i class="fa-solid fa-plus"></i> Add Funds
+                </button>
+            </div>
+        </form>
+
+    </div>
+</div>
+
+<script src="js/storage.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/utils.js"></script>
+<script src="js/theme.js"></script>
+<script src="js/validations.js"></script>
+<script src="js/goals.js"></script>
+</body>
+</html>
